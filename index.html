@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>London Chen - Personal Page</title>
+    <meta
+      name="description"
+      content="A simple personal homepage for testing GitHub and Vercel deployment."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1b1b18;
+        --muted: #66645d;
+        --paper: #f8f3ea;
+        --line: #d9d0c0;
+        --accent: #0f766e;
+        --accent-strong: #134e4a;
+        --sun: #f59e0b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        background:
+          linear-gradient(135deg, rgba(15, 118, 110, 0.12), transparent 34%),
+          radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.24), transparent 28%),
+          var(--paper);
+      }
+
+      main {
+        width: min(1040px, calc(100% - 32px));
+        min-height: 100vh;
+        margin: 0 auto;
+        display: grid;
+        align-items: center;
+        padding: 48px 0;
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+        gap: clamp(28px, 6vw, 80px);
+        align-items: end;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        font: 700 0.78rem/1.2 ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-strong);
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(3.5rem, 10vw, 8.8rem);
+        line-height: 0.86;
+        font-weight: 500;
+      }
+
+      .intro {
+        max-width: 620px;
+        margin: 28px 0 0;
+        font: 1.22rem/1.7 ui-sans-serif, system-ui, sans-serif;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--ink);
+        padding: 0 18px;
+        border-radius: 999px;
+        font: 700 0.95rem/1 ui-sans-serif, system-ui, sans-serif;
+        text-decoration: none;
+        transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+      }
+
+      .button.primary {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .note {
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        font: 1rem/1.7 ui-sans-serif, system-ui, sans-serif;
+        color: var(--muted);
+      }
+
+      .stamp {
+        width: min(100%, 320px);
+        aspect-ratio: 1;
+        border: 1px solid var(--ink);
+        display: grid;
+        place-items: center;
+        justify-self: end;
+        position: relative;
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .stamp::before,
+      .stamp::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border: 1px solid var(--line);
+      }
+
+      .stamp::after {
+        inset: 40px;
+        border-color: var(--accent);
+        transform: rotate(8deg);
+      }
+
+      .stamp span {
+        max-width: 180px;
+        text-align: center;
+        font-size: clamp(1.4rem, 4vw, 2.4rem);
+        line-height: 1;
+        color: var(--accent-strong);
+        z-index: 1;
+      }
+
+      @media (max-width: 760px) {
+        main {
+          align-items: start;
+          padding: 38px 0;
+        }
+
+        .page {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .stamp {
+          width: min(78vw, 260px);
+          justify-self: start;
+          order: -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="page" aria-label="Personal homepage">
+        <div>
+          <p class="eyebrow">Personal Homepage</p>
+          <h1>London Chen</h1>
+          <p class="intro">
+            I build practical digital workflows, test useful tools, and turn small ideas
+            into working prototypes. This page is a tiny deployment test for GitHub and Vercel.
+          </p>
+          <div class="actions" aria-label="Links">
+            <a class="button primary" href="https://github.com/London-Chen">GitHub</a>
+            <a class="button" href="mailto:hello@example.com">Contact</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="stamp" aria-hidden="true"><span>Ship small. Learn fast.</span></div>
+          <p class="note">
+            Static HTML only. No build step, no framework, no setup drama.
+          </p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
